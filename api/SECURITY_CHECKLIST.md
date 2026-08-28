@@ -1,0 +1,22 @@
+# Production security checklist
+
+- HTTPS everywhere; redirect HTTP to HTTPS.
+- Store auth in secure, HttpOnly, SameSite cookies where possible.
+- Never hard-code secrets.
+- Hash passwords with Argon2id or bcrypt (cost >= 12).
+- Rate-limit login, registration, password reset, messaging and report endpoints.
+- Validate every request server-side.
+- Escape/sanitize user-generated profile and itinerary text.
+- Restrict upload MIME types and file sizes; process images before serving.
+- Use signed upload URLs; never expose storage credentials.
+- Verify ownership on every trip/message/connection mutation.
+- Enforce block relationships in discovery and messaging.
+- Add email verification before messaging.
+- Add account suspension and moderation tooling.
+- Log security events without storing passwords or sensitive tokens.
+- Enable database backups and point-in-time recovery.
+- Add uptime/error monitoring.
+- Add CSRF protection if cookie-based auth is used.
+- Configure CORS to allow only the production frontend origin.
+- Add Content-Security-Policy and security headers.
+- Provide account deletion and data export.
